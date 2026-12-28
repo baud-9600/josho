@@ -33,6 +33,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onAbout: () -> Unit,
 ) {
+    val context = LocalContext.current
     Scaffold(
         containerColor = MaterialTheme.colorScheme.surface,
         topBar = { Bar(stringResource(R.string.settings_title), onBack, null, onAbout) },
@@ -93,8 +94,7 @@ fun SettingsScreen(
                     TextMMD(text = stringResource(R.string.settings_fold_bars_note), style = MaterialTheme.typography.labelSmall)
                 }
             }
-            item {
-                val context = LocalContext.current
+            if (DarkMode.ownSwitch(context)) item {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     TextMMD(text = stringResource(R.string.settings_dark), style = MaterialTheme.typography.bodyLarge)
                     HouseChoiceRow(
