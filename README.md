@@ -8,7 +8,7 @@ sit side by side.
 | | |
 |---|---|
 | ![A folder of scores](screenshots/1-files.png) | ![The LilyPond source](screenshots/2-source.png) |
-| ![The engraved score](screenshots/3-score.png) | ![Settings](screenshots/4-settings.png) |
+| ![The engraved score](screenshots/3-score.png) | ![Held sideways, the source beside the score](screenshots/4-sideways.png) |
 
 Pick a folder of `.ly` files (Cabinet's chooser when Cabinet is installed); `\include`s in that
 folder are followed. A score that sets no paper size is engraved on A6, which fits the screen;
