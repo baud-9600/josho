@@ -17,8 +17,8 @@ android {
         // Android 11: the Supernote Manta and Nomad. The Kompakt is API 31.
         minSdk = 30
         targetSdk = 31
-        versionCode = 23
-        versionName = "0.0.23"
+        versionCode = 24
+        versionName = "0.0.24"
     }
 
     // A real keystore in signing/ signs every build type when it is present, so the
@@ -107,6 +107,24 @@ android {
     sourceSets {
         named("main") { kotlin.srcDir("src/main/kotlin") }
         named("test") { kotlin.srcDir("src/test/kotlin") }
+    }
+}
+
+// LilyPond is built apart and kept out of git (build/README.md), so a checkout can lack it, and
+// without this the app would still build, install and open, with nothing in it to engrave with.
+androidComponents {
+    onVariants { variant ->
+        val (abi, prefix) = if (variant.flavorName == "x86") "x86_64" to "x86_64" else "arm64-v8a" to "arm64"
+        val parts = listOf("jniLibs/$abi/liblilypond_exe.so", "assets/prefix-$prefix.zip", "assets/prefix-$prefix-symlinks.txt")
+            .map { file("src/${variant.flavorName}/$it") }
+        val name = variant.name.replaceFirstChar { it.uppercase() }
+        val check = tasks.register("check${name}LilyPond") {
+            doLast {
+                val missing = parts.filter { !it.isFile || it.length() == 0L }
+                if (missing.isNotEmpty()) throw GradleException("LilyPond is not here, see build/README.md. Missing: $missing")
+            }
+        }
+        tasks.matching { it.name == "pre${name}Build" }.configureEach { dependsOn(check) }
     }
 }
 
