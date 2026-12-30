@@ -1,47 +1,36 @@
-# 浄書 jōsho — Engraver
+<img src="screenshots/icon-512.png" width="96" alt="">
 
-Type LilyPond, get an engraved score on the screen and a PDF beside the file. Runs LilyPond
-2.26 itself, on the device, with no server and no internet permission. Made for the Mudita
-Kompakt, and it will install on any Android 11 device; held sideways, the source and the score
-sit side by side.
+# Engraver
 
-| | |
-|---|---|
-| ![A folder of scores](screenshots/1-files.png) | ![The LilyPond source](screenshots/2-source.png) |
-| ![The engraved score](screenshots/3-score.png) | ![Held sideways, the source beside the score](screenshots/4-sideways.png) |
+Type LilyPond, get an engraved score on the screen and a PDF beside the file. For the [Mudita Kompakt](https://mudita.com/products/kompakt/) and other E Ink devices with Android 11 or later.
 
-Pick a folder of `.ly` files (Cabinet's chooser when Cabinet is installed); `\include`s in that
-folder are followed. A score that sets no paper size is engraved on A6, which fits the screen;
-one with its own `\paper` size keeps it. Tap the engraved score to read it on the whole screen, and, when the
-score has a `\midi` block, to hear it played by the phone's own synthesizer. See `SOURCES.md` for where every bundled binary comes
-from and `build/` for how they are built.
+| | | | |
+|---|---|---|---|
+| ![A folder of scores](screenshots/1-files.png) | ![The LilyPond source](screenshots/2-source.png) | ![The engraved score](screenshots/3-score.png) | ![Held sideways](screenshots/4-sideways.png) |
 
-Text or a `.ly` file shared to Engraver from another app becomes a new score in the folder and
-opens; when the text holds a LilyPond code block, that block is taken. Anything over 2 MB is
-turned away with a message.
+## Features
 
-The three dots in the editor's title bar hold Undo and Redo for the source, Re-indent, Save as,
-Delete, Open in another app and Print (the last two for the engraved PDF). Re-indent sets the
-spaces at the start of each line the way Frescobaldi does, using a port of python-ly's indenter;
-Undo takes it back in one step. Hold a score in the list to
-copy or delete it. Deleting a score takes the PDF and MIDI of the same name with it.
-A save into the chosen folder first writes `name.ly.saving` beside the score and deletes it once
-the score holds the new text; if a save fails, that file keeps what was typed.
+- **On the device:** LilyPond runs on the phone, with no server.
+- **Your folder:** keep `.ly` files in a folder you pick, with includes followed.
+- **Read and hear:** view the score full screen, and play it if it has a `\midi` block.
+- **Sideways:** the source and the score sit side by side.
+- **Editing:** undo, redo and re-indent.
+- **Share in:** text or a `.ly` file from another app becomes a new score.
+- **PDF:** print it or open it in another app.
 
-Dark mode is a switch in Settings, and the app also follows the phone's own dark setting, or
-Home's dark switch when Home is installed (it asks Home that and nothing else).
+Everything it does, in detail: [the guide](docs/GUIDE.md).
 
-## What it does not do
+## Good to know
 
-No permissions: nothing is asked of you, and there is no `INTERNET` permission, so it cannot
-open a network connection even by accident. The folder of scores is reached through the folder
-you pick and nothing else. `PRIVACY.md` has the evidence.
+- LilyPond runs the Scheme a score carries, so open only scores you trust.
 
-LilyPond runs the Scheme a score carries, as LilyPond always does, so open scores you trust.
-What a score's Scheme could reach is this app's own storage, not the rest of the phone. LilyPond's
-own files are unpacked read-only and checked against what the app shipped before LilyPond is
-started, and after each score; a file changed or added there is unpacked again from the app
-before the next score runs.
+## Install
+
+Download [josho.apk](https://github.com/wanderwildwood/josho/releases/latest/download/josho.apk) and open it on the phone. For updates, use [InkWell](https://github.com/kongeskog/inkwell) or [Obtainium](https://github.com/ImranR98/Obtainium).
+
+## Privacy
+
+The app has no internet permission, and no permissions at all. Your scores stay in the folder you pick. The full list is in the [privacy policy](PRIVACY.md).
 
 ## Building
 
@@ -49,45 +38,10 @@ before the next score runs.
 ./gradlew assembleArm64Debug
 ```
 
-The bundled LilyPond is built separately first; `build/README.md` says how. A release build
-needs a keystore at `signing/signing.keystore` with a matching `signing/signing.properties`.
-There is no fallback key in this repository: without one, a release build comes out unsigned
-rather than wrongly signed.
+Build the bundled LilyPond first, as [build/README.md](build/README.md) says. Without a signing key of your own in `signing/`, the APK comes out unsigned.
 
-## Getting it, and keeping it
+## Credits and license
 
-Download <https://github.com/wanderwildwood/josho/releases/latest/download/josho.apk>
-and sideload it. That address always points at the newest release, and every release
-publishes a `.sha256` beside the APK if you would rather check than trust.
+Runs LilyPond (GPL-3.0-or-later); most of its libraries are LGPL or permissive, with sources in [SOURCES.md](SOURCES.md). Fonts: Emmentaler (SIL OFL 1.1) and TeX Gyre (GUST Font License). Re-indent is a port of python-ly's indenter and works the way Frescobaldi does. Thanks to [zyny](https://forum.mudita.com/u/zyny) on the Mudita forum, whose request started this app.
 
-For updates without doing this by hand, add this repository to
-[Obtainium](https://github.com/ImranR98/Obtainium):
-
-    https://github.com/wanderwildwood/josho
-
-Questions, ideas, or just saying hello: the wander the dev Discord, <https://discord.gg/UMW8yJg7dQ>
-
-## Thanks
-
-Thanks to [zyny](https://forum.mudita.com/u/zyny) on the Mudita forum, whose request started
-this app.
-
-## License
-
-GPL-3.0-only. See [LICENSE](LICENSE).
-
-Copyright (C) 2026 wander wildwood
-
-This program is free software: you can redistribute it and/or modify it under the terms of the
-GNU General Public License as published by the Free Software Foundation, version 3.
-
-This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
-without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License along with this program. If
-not, see <https://www.gnu.org/licenses/>.
-
-LilyPond is GPL-3.0-or-later and most of its libraries are LGPL or permissive; their licenses
-travel with them (see `SOURCES.md`). The fonts keep their own: Emmentaler under the SIL OFL 1.1,
-TeX Gyre under the GUST Font License.
+[GPL-3.0-only](LICENSE). Questions and ideas: [Discord](https://discord.gg/UMW8yJg7dQ).
